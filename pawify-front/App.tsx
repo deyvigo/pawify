@@ -272,7 +272,7 @@ export default function App() {
         <SafeAreaView style={styles.container}>
           <View style={styles.content}>
             <View style={assistantVisible ? styles.content : styles.hidden}>
-              <AssistantScreen />
+              <AssistantScreen onProductPress={setSelectedProduct} />
             </View>
             {checkoutActive ? (
               <CheckoutScreen

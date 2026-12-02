@@ -14,6 +14,12 @@ import {
 import { api } from "../services/api";
 import { colors } from "../theme/colors";
 import { ProductResponseDTO } from "../types";
+import { Product } from "../types/product";
+import { mapProduct } from "../utils/mapProduct";
+
+interface AssistantScreenProps {
+  onProductPress: (product: Product) => void;
+}
 
 interface AssistantReply {
   message: string;
@@ -29,7 +35,7 @@ interface Exchange {
 
 const MAX_MESSAGE_LENGTH = 240;
 
-export function AssistantScreen() {
+export function AssistantScreen({ onProductPress }: AssistantScreenProps) {
   const [draft, setDraft] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>([]);
   const [sending, setSending] = useState(false);
@@ -84,7 +90,13 @@ export function AssistantScreen() {
               <View style={styles.reply} accessibilityLiveRegion="polite">
                 <Text style={styles.text}>{reply.message}</Text>
                 {reply.products.map((product) => (
-                  <View key={product.id} style={styles.product}>
+                  <Pressable
+                    key={product.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Ver detalle de ${product.name}`}
+                    onPress={() => onProductPress(mapProduct(product))}
+                    style={styles.product}
+                  >
                     {!!product.images?.[0]?.url && (
                       <Image source={{ uri: product.images[0].url }} style={styles.image} />
                     )}
@@ -92,7 +104,7 @@ export function AssistantScreen() {
                       <Text style={styles.productName}>{product.name}</Text>
                       <Text style={styles.text}>S/ {Number(product.price).toFixed(2)}</Text>
                     </View>
-                  </View>
+                  </Pressable>
                 ))}
                 {reply.categories.length > 0 && (
                   <Text style={styles.categories}>{reply.categories.join(" · ")}</Text>

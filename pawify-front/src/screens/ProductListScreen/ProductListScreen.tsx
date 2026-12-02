@@ -12,10 +12,10 @@ import { Header, SearchBar, FilterButton, ProductCard } from "../../components";
 import { SortMenu } from "../../components/SortMenu/SortMenu";
 import {  FilterMenu,  FilterState,} from "../../components/FilterMenu/FilterMenu";
 import { useAppContext } from '../../context/AppContext';
-import { ProductResponseDTO, Product } from "../../types";
 import { Product as ProductType } from "../../types/product";
 import { FilterIcon } from "../../components/icons/FilterIcon";
 import { SortIcon } from "../../components/icons/SortIcon";
+import { mapProduct } from "../../utils/mapProduct";
 
 export type SortOption =
   | "price-asc"
@@ -27,29 +27,6 @@ export type SortOption =
 
 const GAP = 10;
 const HORIZONTAL_PADDING = 16;
-
-const sortImages = (images: { id: number; url: string }[]) =>
-  [...images].sort((a, b) => a.id - b.id);
-
-const mapProduct = (p: ProductResponseDTO): ProductType => {
-  const sortedImages = sortImages(p.images || []);
-  return {
-    productId: p.id,
-    name: p.name,
-    image: sortedImages[0]?.url || "https://picsum.photos/seed/default/300/300",
-    images: sortedImages.map(img => img.url),
-    price: p.price,
-    rating: p.rating,
-    sold: p.sold_count,
-    description: p.description,
-    stock: p.stock,
-    share_code: p.share_code,
-    active: p.active,
-    brand: p.brand?.name,
-    category: p.category?.name,
-    sub_category: p.sub_category?.name,
-  };
-};
 
 export const ProductListScreen: React.FC = () => {
   const { 
