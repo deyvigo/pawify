@@ -22,6 +22,7 @@ import { RecoveryScreen } from "./src/screens/RecoveryScreen";
 import { NewPasswordScreen } from "./src/screens/NewPasswordScreen";
 import { OrderDetailScreen } from "./src/screens/OrderDetailScreen";
 import { ClaimDetailScreen } from "./src/screens/ClaimDetailScreen";
+import { AssistantScreen } from "./src/screens/AssistantScreen";
 
 import { Product } from "./src/types/product";
 import { useProducts } from "./src/hooks/useProducts";
@@ -33,7 +34,7 @@ import { OrderResponseDTO, ClaimResponseDTO } from "./src/types/orders";
 import { loadCartFromStorage, saveCartToStorage } from "./src/services/cartStorage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const screens: Record<TabKey, any> = {
+const screens: Record<Exclude<TabKey, "assistant">, any> = {
   catalog: ProductListScreen,
   purchase: PurchaseScreen,
   orders: OrdersScreen,
@@ -174,7 +175,9 @@ export default function App() {
   const productApi = useProducts(currentUser?.token);
   const [recoveryEmail, setRecoveryEmail] = useState<string>("");
 
-  const ActiveScreen = screens[activeTab];
+  const ActiveScreen = activeTab === "assistant" ? null : screens[activeTab];
+  const assistantVisible = activeTab === "assistant"
+    && !checkoutActive && !selectedProduct && !selectedOrder && !selectedClaim;
 
   if (isLoadingAuth) {
     return (
@@ -268,6 +271,9 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <SafeAreaView style={styles.container}>
           <View style={styles.content}>
+            <View style={assistantVisible ? styles.content : styles.hidden}>
+              <AssistantScreen />
+            </View>
             {checkoutActive ? (
               <CheckoutScreen
                 onBack={() => setCheckoutActive(false)}
@@ -296,9 +302,9 @@ export default function App() {
                 claim={selectedClaim}
                 onBack={() => setSelectedClaim(null)}
               />
-            ) : (
+            ) : ActiveScreen ? (
               <ActiveScreen onNavigateToDetail={setSelectedOrder} />
-            )}
+            ) : null}
           </View>
           <DrawerMenu
             isOpen={drawerOpen}
@@ -331,6 +337,9 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
+  },
+  hidden: {
+    display: "none",
   },
   loadingContainer: {
     flex: 1,

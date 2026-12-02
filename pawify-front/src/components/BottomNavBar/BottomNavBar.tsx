@@ -1,13 +1,12 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { colors } from "../../theme/colors";
-import { useAppContext } from "../../context/AppContext";
+import { TabKey, useAppContext } from "../../context/AppContext";
+import { Ionicons } from "@expo/vector-icons";
 import { CatalogIcon } from "../icons/CatalogIcon";
 import { PurchaseIcon } from "../icons/PurchaseIcon";
 import { OrdersIcon } from "../icons/OrdersIcon";
 import { AccountIcon } from "../icons/AccountIcon";
-
-type TabKey = "catalog" | "purchase" | "orders" | "account";
 
 interface TabConfig {
   key: TabKey;
@@ -20,6 +19,11 @@ const tabs: TabConfig[] = [
   { key: "purchase", icon: PurchaseIcon, label: "Compra" },
   { key: "orders", icon: OrdersIcon, label: "Pedidos" },
   { key: "account", icon: AccountIcon, label: "Cuenta" },
+  {
+    key: "assistant",
+    icon: (props) => <Ionicons name="chatbubble-ellipses-outline" {...props} />,
+    label: "Asistente",
+  },
 ];
 
 interface BottomNavBarProps {
@@ -39,6 +43,8 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         <TouchableOpacity
           key={tab.key}
           style={styles.tab}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: activeTab === tab.key }}
           onPress={() => onTabPress(tab.key)}
           activeOpacity={0.7}
         >
@@ -115,7 +121,7 @@ const styles = StyleSheet.create({
   tabInner: {
     alignItems: "center",
     paddingVertical: 6,
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     borderRadius: 12,
     gap: 4,
   },

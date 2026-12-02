@@ -5,7 +5,7 @@ import { ProductResponseDTO, UserPayload, CategoryResponseDTO, BrandResponseDTO,
 import { OrderResponseDTO } from '../types';
 
 // Claves validas del bottom navigation
-export type TabKey = 'catalog' | 'purchase' | 'orders' | 'account';
+export type TabKey = 'catalog' | 'purchase' | 'orders' | 'account' | 'assistant';
 
 // Forma del contexto global de la aplicacion compartido entre pantallas
 export interface AppContextType {
