@@ -7,6 +7,14 @@ export interface IUser {
   created_at: string
 }
 
+export interface ICreateAdminRequest {
+  username: string
+  password: string
+  first_name: string
+  last_name: string
+  dni_number: string
+}
+
 export interface IUserChangePassword {
   current_password: string
   new_password: string

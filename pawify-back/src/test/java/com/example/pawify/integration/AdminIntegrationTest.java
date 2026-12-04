@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -158,6 +159,87 @@ class AdminIntegrationTest extends BaseIntegrationTest {
                     .content(body)
                     .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isNotFound());
+        }
+    }
+
+    private static final String NEW_ADMIN_BODY = """
+        {
+          "username": "newadmin01",
+          "password": "newpass1234",
+          "first_name": "Nuevo",
+          "last_name": "Admin",
+          "dni_number": "11112222"
+        }
+        """;
+
+    @Nested
+    @DisplayName("CP-059 | Admin crea otro administrador (HU01)")
+    class CP059 {
+
+        @Test
+        @DisplayName("debe permitir al admin registrar un nuevo admin con 201 CREATED")
+        void adminCreatesAdmin() throws Exception {
+            mockMvc.perform(post("/auth/register/admin")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(NEW_ADMIN_BODY)
+                    .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isCreated());
+
+            assertTrue(userRepository.existsByUsername("newadmin01"));
+        }
+    }
+
+    @Nested
+    @DisplayName("CP-060 | Rechazar admin con username duplicado (HU01)")
+    class CP060 {
+
+        @Test
+        @DisplayName("debe retornar 409 CONFLICT si el username ya existe")
+        void duplicateUsername() throws Exception {
+            String body = """
+                {
+                  "username": "admintest",
+                  "password": "newpass1234",
+                  "first_name": "Nuevo",
+                  "last_name": "Admin",
+                  "dni_number": "11112222"
+                }
+                """;
+
+            mockMvc.perform(post("/auth/register/admin")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(body)
+                    .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isConflict());
+        }
+    }
+
+    @Nested
+    @DisplayName("CP-061 | Crear admin sin token (HU01)")
+    class CP061 {
+
+        @Test
+        @DisplayName("debe retornar 401 UNAUTHORIZED al crear admin sin token")
+        void createAdminWithoutToken() throws Exception {
+            mockMvc.perform(post("/auth/register/admin")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(NEW_ADMIN_BODY))
+                .andExpect(status().isUnauthorized());
+        }
+    }
+
+    @Nested
+    @DisplayName("CP-062 | Buyer no puede crear admin (HU01)")
+    class CP062 {
+
+        @Test
+        @DisplayName("debe retornar 403 FORBIDDEN al buyer intentar crear un admin")
+        void buyerCannotCreateAdmin() throws Exception {
+            mockMvc.perform(post("/auth/register/admin")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(NEW_ADMIN_BODY)
+                    .header("Authorization", "Bearer " + buyerToken))
+                .andExpect(status().isForbidden());
         }
     }
 }

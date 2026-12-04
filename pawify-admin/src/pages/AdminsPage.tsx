@@ -6,6 +6,8 @@ import { SortIcon } from '@/components/icons/SortIcon'
 import { useDebounce } from '@/hooks/useDebounce'
 import { useAdmin } from '@/hooks/useAdmin'
 import { formatDate } from '@/utils/date'
+import { Modal } from '@/components/ui/Modal'
+import { FormCreateAdmin } from '@/components/admin/FormCreateAdmin'
 
 const titles = [
   {
@@ -50,6 +52,7 @@ export const AdminsPage = () => {
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState('id,asc')
+  const [openCreateModal, setOpenCreateModal] = useState(false)
   const debouncedSearch = useDebounce(search, 300)
 
   const { adminsPage } = useAdmin({ search: debouncedSearch, size: 15, page, sort })
@@ -75,6 +78,7 @@ export const AdminsPage = () => {
   }
 
   return (
+    <>
     <div className="w-full p-6 min-h-full flex flex-col gap-4 bg-secondary">
       <h1 className="text-white text-2xl px-2">Administradores</h1>
       <div className="w-full flex gap-2">
@@ -88,6 +92,12 @@ export const AdminsPage = () => {
           labelStyle="hidden"
           inputStyle="h-10"
         />
+        <button
+          onClick={() => setOpenCreateModal(true)}
+          className="w-fit bg-linear-to-r from-start to-end rounded-lg p-2 cursor-pointer text-white text-sm"
+        >
+          Crear Administrador
+        </button>
       </div>
       <Table>
         <thead>
@@ -126,5 +136,15 @@ export const AdminsPage = () => {
         onPrevPage={handlePageChangeToPrev}
       />
     </div>
+    <Modal
+      isOpen={openCreateModal}
+      onClose={() => setOpenCreateModal(false)}
+      title="Crear Administrador"
+      closeOnBackDrop={true}
+      className="w-100 bg-primary rounded-lg border border-primary-border shadow-lg shadow-black/30"
+    >
+      <FormCreateAdmin onClose={() => setOpenCreateModal(false)} />
+    </Modal>
+    </>
   )
 }
