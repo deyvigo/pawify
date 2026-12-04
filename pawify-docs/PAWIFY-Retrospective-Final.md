@@ -56,8 +56,8 @@ Esta retrospectiva marca el cierre del proyecto Pawify bajo el marco Scrum. Su o
 | Definir Definition of Done con pruebas automatizadas | Scrum Team                              | Alta      |
 | Refinamiento y estimación rigurosa en el planning    | Product Owner + Scrum Team              | Alta      |
 | Reportar impedimentos inmediatamente al Scrum Master | Todo el equipo                          | Alta      |
-| Entorno de preproducción estable desde el Sprint 1   | Scrum Team (Gerardo Paz)                | Media     |
-| Automatizar flujos críticos de regresión             | Scrum Team (Deyvi Gomez, Monica Chambi) | Media     |
+| Entorno de preproducción estable desde el Sprint 1   | Scrum Team                 | Media     |
+| Automatizar flujos críticos de regresión             | Scrum Team | Media     |
 
 ## 8. Cierre del proyecto
 
